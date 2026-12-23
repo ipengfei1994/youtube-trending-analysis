@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+raw/
+profile.json
+
+# 运行产物只保留空目录占位
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+report/*
+!report/.gitkeep
