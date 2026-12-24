@@ -6,152 +6,154 @@
 <title>YouTube 热门榜单数据分析报告</title>
 <style>
 :root{
-  --ink:#17212E; --muted:#5B697A; --navy:#1E3A5F; --line:#E2E8F0;
-  --soft:#F6F8FB; --head:#F1F5F9; --accent:#0F6E70;
+  --ink:#1C2430; --muted:#66717E; --navy:#1C3554; --line:#D8DFE7;
+  --rule:#2C3E55; --accent:#9A3B32; --soft:#F7F8FA;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
-  font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:0 auto;padding:48px 32px 72px}
-header{border-bottom:2px solid var(--navy);padding-bottom:22px;margin-bottom:22px}
-h1{font-size:28px;line-height:1.35;margin:0 0 8px;color:var(--navy);font-weight:700;letter-spacing:.01em}
-.subtitle{font-size:15.5px;color:var(--ink);margin:0 0 10px}
-.meta{font-size:12.5px;color:var(--muted);margin:0;letter-spacing:.01em}
-nav{font-size:12.5px;color:var(--muted);margin-bottom:34px;line-height:2.1}
-nav a{color:var(--muted);text-decoration:none;margin-right:15px;border-bottom:1px solid transparent}
-nav a:hover{color:var(--navy);border-bottom-color:var(--navy)}
-section{margin-bottom:38px}
-h2{font-size:19px;color:var(--navy);margin:0 0 14px;padding-bottom:7px;
-  border-bottom:1px solid var(--line);font-weight:700;letter-spacing:.01em}
-h3{font-size:15px;color:var(--navy);margin:24px 0 8px;font-weight:700}
-p{margin:0 0 13px}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin-bottom:7px}
-.abstract{border-top:1px solid var(--line);padding-top:18px;margin-bottom:42px}
-.abstract h2{font-size:16px;border:none;padding:0;margin:0 0 12px}
-.abstract p{font-size:14.5px;color:#2B3949}
-figure{margin:20px 0 24px}
-figure img{width:100%;height:auto;display:block;border:1px solid var(--line);cursor:zoom-in}
-figcaption{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.6}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 20px}
-th{text-align:left;background:var(--head);color:var(--navy);font-weight:700;
-  padding:8px 10px;border-bottom:1.5px solid #CBD5E1;line-height:1.5}
-td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
-tr:last-child td{border-bottom:1px solid #CBD5E1}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.compact{font-size:12.5px}
-table.compact th,table.compact td{padding:6px 9px}
-a{color:var(--accent)}
-.note{font-size:13px;color:var(--muted)}
+  font-family:"SimSun","STSong","Songti SC",Georgia,serif;
+  font-size:15px;line-height:1.88;-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:0 auto;padding:40px 34px 72px}
+h1,h2,h3,.toc-h,.cover-kicker,.table-cap,.fig-cap,.doc-foot,.toc-group{
+  font-family:"SimHei","Microsoft YaHei","STSong",sans-serif}
+h2{font-size:19px;color:var(--navy);margin:0 0 16px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);font-weight:700;letter-spacing:.02em}
+h3{font-size:15px;color:var(--navy);margin:22px 0 8px;font-weight:700}
+p{margin:0 0 11px;text-indent:2em}
+p.noindent{text-indent:0}
+ul,ol{padding-left:26px;margin:0 0 14px}
+li{margin-bottom:8px;line-height:1.85}
+li p{text-indent:0;margin:0}
+.note{font-size:12.5px;color:var(--muted);text-indent:0}
 .keep{break-after:avoid;page-break-after:avoid}
-.byline{font-size:12.5px;color:var(--muted);margin:7px 0 0}
-.byline a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
-pre.code{font-family:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
-  font-size:11.5px;line-height:1.6;background:var(--soft);border:1px solid var(--line);
-  border-left:3px solid var(--navy);padding:11px 14px;margin:12px 0 8px;
-  overflow-x:auto;color:#1F2937;border-radius:2px;white-space:pre;tab-size:4}
-.code-src{font-size:12px;color:var(--muted);margin:0 0 18px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(154,59,50,.28)}
+a:hover{border-bottom-color:var(--accent)}
+pre.code{font-family:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,"Microsoft YaHei",SimSun,monospace;
+  font-size:11.5px;line-height:1.55;background:var(--soft);border:1px solid var(--line);
+  border-left:2.5px solid var(--navy);padding:10px 13px;margin:8px 0 5px;
+  overflow-x:auto;color:#263241;white-space:pre;tab-size:4}
+.code-src{font-size:11.5px;color:var(--muted);margin:0 0 16px;text-indent:0}
 .codeblock{break-inside:avoid;page-break-inside:avoid}
 .subblock{break-inside:avoid;page-break-inside:avoid}
 .blk{break-inside:avoid;page-break-inside:avoid}
-table.kv td:first-child,table.kv th:first-child{white-space:nowrap}
-.doc-foot{border-top:1px solid var(--line);margin-top:44px;padding-top:14px;
-  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  font-size:12.5px;color:var(--muted)}
-.doc-foot a{color:var(--muted);text-decoration:none}
-.mono{font-family:Consolas,Menlo,monospace;font-size:.92em;color:#334155}
-.cover{border-top:5px solid var(--navy);border-bottom:1px solid var(--line);
-  padding:62px 0 30px;margin-bottom:30px}
-.cover-kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);font-weight:700;margin:0 0 20px}
-.cover-title{font-size:38px;line-height:1.26;margin:0 0 14px;color:var(--navy);font-weight:700}
-.cover-sub{font-size:16px;color:#2B3949;margin:0}
-.cover-facts{margin:40px 0 44px;border-top:1px solid var(--line);max-width:680px}
+
+/* 封面：书籍式 */
+.cover{border-top:4px solid var(--navy);border-bottom:1px solid var(--line);
+  padding:56px 0 28px;margin-bottom:30px}
+.cover-kicker{font-size:11px;letter-spacing:.3em;color:var(--accent);font-weight:700;margin:0 0 26px}
+.cover-title{font-size:38px;line-height:1.32;margin:0 0 18px;color:var(--navy);
+  font-weight:700;letter-spacing:.04em}
+.cover-rule{width:56px;height:2px;background:var(--accent);margin:0 0 18px}
+.cover-sub{font-size:16px;color:#384657;margin:0;line-height:1.8}
+.cover-facts{margin:38px 0 44px;border-top:1px solid var(--line);max-width:680px}
 .cover-facts div{display:flex;justify-content:space-between;gap:24px;
   padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.7}
 .cover-main{margin:auto 0}
-.cover-facts span{color:var(--muted);white-space:nowrap}
+.cover-facts span{color:var(--muted);white-space:nowrap;font-family:"SimHei","Microsoft YaHei",sans-serif}
 .cover-facts strong{font-weight:600;text-align:right}
 .cover-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;
-  font-size:12.5px;color:var(--muted);line-height:1.85}
-.cover-foot strong{color:var(--ink);font-size:13.5px;font-weight:600}
+  font-size:12.5px;color:var(--muted);line-height:1.9}
+.cover-foot strong{color:var(--ink);font-size:14px;font-weight:700}
 .cover-id{min-width:0}
 .cover-id a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);
   overflow-wrap:anywhere;word-break:break-word}
 .cover-id a:hover{color:var(--navy);border-bottom-color:var(--navy)}
 .cover-foot-r{text-align:right;white-space:nowrap}
+
+/* 目录 */
 .toc{margin-bottom:46px}
-.toc-h{font-size:18px;color:var(--navy);border-bottom:1px solid var(--line);
-  padding-bottom:7px;margin:0 0 10px;font-weight:700}
-.toc-group{font-size:11px;letter-spacing:.2em;color:var(--muted);margin:18px 0 4px}
+.toc-h{font-size:18px;color:var(--navy);border-bottom:1px solid var(--rule);
+  padding-bottom:8px;margin:0 0 14px;font-weight:700;letter-spacing:.3em;text-align:center}
+.toc-group{font-size:11px;letter-spacing:.25em;color:var(--muted);margin:18px 0 4px}
 .toc-list{list-style:none;margin:0;padding:0}
-.toc-list a{display:flex;align-items:baseline;color:var(--ink);text-decoration:none;font-size:14px;padding:5px 0}
+.toc-list a{display:flex;align-items:baseline;color:var(--ink);text-decoration:none;
+  border:0;font-size:13.5px;padding:5px 0}
 .toc-list a:hover .t{color:var(--navy)}
 .toc-list .d{flex:1;border-bottom:1px dotted #B9C4D2;margin:0 10px 4px}
 .toc-list .p{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right}
-.toc-figs{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
-.toc-figs h3{font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 8px;font-weight:700}
-.toc-figs ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
-.toc-figs li{margin:0;break-inside:avoid}
-.toc-figs a{display:flex;align-items:baseline;color:var(--muted);text-decoration:none;font-size:12.5px;padding:3px 0}
-.toc-figs a:hover .t{color:var(--navy)}
-.toc-figs .d{flex:1;border-bottom:1px dotted #CDD6E1;margin:0 7px 3px}
-.toc-figs .p{font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
+.toc-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:22px}
+.toc-cols .toc-group{margin-top:0}
+.toc-cols .toc-list a{font-size:11.5px;padding:3px 0;color:var(--muted)}
+.toc-cols .toc-list .d{margin:0 6px 3px}
+.toc-cols .toc-list .p{min-width:1.6em}
+.toc-part{break-after:page;page-break-after:always}
+
+/* 图与表：书籍式三线表、图题在下、表题在上 */
+figure{margin:16px 0 20px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+figure img{width:100%;height:auto;display:block;cursor:zoom-in}
+.fig-cap{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:11.5px;
+  color:var(--muted);margin-top:7px;line-height:1.6;text-align:center;text-indent:0}
+.table-cap{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:11.5px;
+  color:var(--navy);font-weight:700;margin:14px 0 5px;text-align:center;text-indent:0;
+  break-after:avoid;page-break-after:avoid}
+table{width:100%;border-collapse:collapse;font-size:11.8px;margin:0 0 13px;
+  border-top:1.1pt solid var(--rule);border-bottom:1.1pt solid var(--rule)}
+th{text-align:left;color:var(--ink);font-weight:700;background:none;
+  padding:6px 7px;border-bottom:.55pt solid var(--rule);line-height:1.45;
+  font-family:"SimHei","Microsoft YaHei",sans-serif}
+td{padding:5px 7px;border:0;vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.compact{font-size:11.2px}
+table.compact th,table.compact td{padding:4px 6px}
+table.kv td:first-child,table.kv th:first-child{white-space:nowrap}
+.doc-foot{border-top:1px solid var(--line);margin-top:44px;padding-top:14px;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted)}
+.doc-foot a{color:var(--muted);text-decoration:none;border:0}
+.mono{font-family:Consolas,Menlo,monospace;font-size:.92em;color:#334155}
 .lightbox{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;
   align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
 .lightbox img{max-width:96vw;max-height:92vh;background:#fff}
-@media(max-width:680px){main{padding:30px 18px 48px}nav a{display:inline-block}}
+@page{size:A4;margin:24mm 18mm 20mm 20mm}
+@media(max-width:680px){main{padding:28px 18px 48px}.toc-cols{grid-template-columns:1fr}}
 @media print{
-  @page{size:A4;margin:16mm}
-  body{font-size:10.5pt;line-height:1.52}
-  nav{display:none}
+  body{font-size:10.5pt;line-height:1.62}
   main{max-width:none;padding:0}
-  header{margin-bottom:16px;padding-bottom:14px}
-  h1{font-size:20pt}
-  section{margin-bottom:22px}
-  h2{font-size:13pt;break-after:avoid}
-  h3{font-size:11pt;break-after:avoid}
-  p,li{orphans:2;widows:2;break-inside:avoid}
-  p{margin:0 0 9px}
-  h3{margin:13px 0 5px}
-  .code-src{margin:0 0 12px}
-  section{margin-bottom:13px}
+  p{margin:0 0 0;text-indent:2em;orphans:2;widows:2;break-inside:avoid}
+  p.noindent,.note,.code-src,.fig-cap,.table-cap{text-indent:0}
+  li{orphans:2;widows:2;break-inside:avoid}
+  h2{font-size:14pt;break-after:avoid;page-break-after:avoid;margin:0 0 6mm;
+    padding-bottom:2.5mm;border-bottom:.6pt solid var(--rule)}
+  h3{font-size:11pt;break-after:avoid;page-break-after:avoid;margin:5mm 0 2mm}
+  section:not(.cover):not(.toc){break-before:page;page-break-before:always}
+  #scope{break-before:auto;page-break-before:auto;margin-top:10mm}
   figure,table,pre.code{break-inside:avoid;page-break-inside:avoid}
-  figure,table{margin:7px 0 10px}
-  figcaption{margin-top:4px;line-height:1.5}
-  figure + p,table + p{break-before:avoid;page-break-before:avoid}
-  figure img{max-height:84mm;object-fit:contain}
-  pre.code{font-size:7.8pt;line-height:1.38;white-space:pre-wrap;word-break:break-word;
-    margin:6px 0 4px;padding:8px 10px}
+  figure{margin:5mm 0 6mm}
+  figure img{max-height:92mm;object-fit:contain;margin:0 auto}
+  .fig-cap{margin-top:2mm;font-size:8.5pt;line-height:1.5}
+  .table-cap{margin:4mm 0 1.5mm;font-size:8.8pt}
+  table{margin:0 0 4mm}
+  th,td{padding:3px 5px}
   thead{display:table-header-group}
   tr,img{break-inside:avoid;page-break-inside:avoid}
-  th,td{padding:3px 6px}
+  pre.code{font-size:7.6pt;line-height:1.35;white-space:pre-wrap;word-break:break-word;
+    margin:2mm 0 1mm;padding:6px 8px}
+  .code-src{font-size:7.5pt;margin:0 0 4mm}
   .doc-foot{display:none}
-  .cover{height:254mm;margin:0;padding:0;border-top:0;border-bottom:0;
+  .cover{height:253mm;margin:0;padding:0;border-top:0;border-bottom:0;
     display:flex;flex-direction:column;break-after:page;page-break-after:always}
-  .cover-main{margin:auto 0;padding-top:6mm}
-  .cover-top{border-top:3pt solid var(--navy);padding-top:22mm}
-  .cover-kicker{font-size:8pt;letter-spacing:.32em;margin:0 0 9mm}
-  .cover-title{font-size:30pt;line-height:1.3;margin:0 0 6mm;letter-spacing:.01em}
-  .cover-sub{font-size:12pt;line-height:1.7;color:#334155}
+  .cover-main{margin:auto 0;padding-top:4mm}
+  .cover-top{border-top:3pt solid var(--navy);padding-top:20mm}
+  .cover-kicker{font-size:8pt;letter-spacing:.36em;margin:0 0 10mm}
+  .cover-title{font-size:29pt;line-height:1.35;margin:0 0 6mm;letter-spacing:.04em}
+  .cover-rule{width:18mm;height:1.6pt;margin:0 0 7mm}
+  .cover-sub{font-size:11.5pt;line-height:1.8;color:#334155}
   .cover-facts{margin:26mm 0 0;max-width:none}
-  .cover-facts div{padding:3.2mm 0;font-size:9.5pt;gap:10mm}
-  .cover-facts strong{font-weight:600}
+  .cover-facts div{padding:3.4mm 0;font-size:9.5pt;gap:10mm}
   .cover-foot{margin-top:auto;border-top:.5pt solid var(--line);padding-top:5mm;
     font-size:8.5pt;line-height:1.9}
   .cover-foot strong{font-size:10pt}
   .cover-id a{border-bottom:0}
-  .toc{margin:0;break-after:page;page-break-after:always}
-  .toc-h{font-size:16pt;margin:0 0 2mm;padding-bottom:3mm}
-  .toc-group{font-size:7.5pt;letter-spacing:.3em;margin:6mm 0 1mm}
-  .toc-list a{font-size:10.5pt;padding:1.5mm 0}
+  .toc{break-after:page;page-break-after:always}
+  .toc-h{font-size:15pt;margin:0 0 2mm;padding-bottom:3mm}
+  .toc-group{font-size:7.5pt;letter-spacing:.3em;margin:6mm 0 1.5mm}
+  .toc-list a{font-size:10.3pt;padding:1.8mm 0}
   .toc-list .d{margin:0 8px 3px}
-  .toc-figs{margin-top:9mm;padding-top:4mm}
-  .toc-figs h3{font-size:7.5pt;letter-spacing:.3em;margin:0 0 1mm}
-  .toc-figs ol{columns:2;column-gap:9mm}
-  .toc-figs a{font-size:8.5pt;padding:.7mm 0}
-  #pitfalls,#appendix-a,#appendix-b,#appendix-c,#appendix-d{break-before:page;page-break-before:always}
+  .toc-part{break-after:page;page-break-after:always}
+  .toc-cols{margin-top:4mm;column-gap:10mm}
+  .toc-cols .toc-list a{font-size:8.4pt;padding:.8mm 0}
 }
 </style>
 </head>
@@ -163,12 +165,13 @@ table.kv td:first-child,table.kv th:first-child{white-space:nowrap}
   <div class="cover-top">
     <p class="cover-kicker">数据分析报告</p>
     <h1 class="cover-title">YouTube 热门榜单<br>数据分析报告</h1>
-    <p class="cover-sub">10 国榜单数据的清洗口径、观看量分布与头部视频预测</p>
+    <div class="cover-rule"></div>
+    <p class="cover-sub">10 国榜单数据的整理、观看量分布与发布时预测</p>
   </div>
   <div class="cover-facts">
     <div><span>数据区间</span><strong>@@DATE_MIN@@ 至 @@DATE_MAX@@</strong></div>
     <div><span>分析样本</span><strong>@@RAW@@ 条每日榜单记录，按国家与视频合并为 @@MASTER@@ 条</strong></div>
-    <div><span>主要结果</span><strong>观看量基尼系数 @@GINI@@ · 未来时段测试集 ROC-AUC @@AUC@@</strong></div>
+    <div><span>核心结果</span><strong>观看量基尼系数 @@GINI@@ · 未来时段测试集 ROC-AUC @@AUC@@</strong></div>
   </div>
   </div>
   <div class="cover-foot">
@@ -178,210 +181,249 @@ table.kv td:first-child,table.kv th:first-child{white-space:nowrap}
 </section>
 
 <section class="toc" id="toc">
-  <h2 class="toc-h">目录</h2>
-  <p class="toc-group">正文</p>
-  <ul class="toc-list">
+  <div class="toc-part">
+    <h2 class="toc-h">目 录</h2>
+    <p class="toc-group">正文</p>
+    <ul class="toc-list">
 @@TOC_BODY@@
-  </ul>
-  <p class="toc-group">附录</p>
-  <ul class="toc-list">
+    </ul>
+    <p class="toc-group">附录</p>
+    <ul class="toc-list">
 @@TOC_APPENDIX@@
-  </ul>
-  <div class="toc-figs">
-  <h3>图目录</h3>
-  <ol>
+    </ul>
+  </div>
+  <div>
+    <h2 class="toc-h">图目录与表目录</h2>
+    <div class="toc-cols">
+      <div>
+        <p class="toc-group">图目录</p>
+        <ul class="toc-list">
 @@TOC_FIGS@@
-  </ol>
+        </ul>
+      </div>
+      <div>
+        <p class="toc-group">表目录</p>
+        <ul class="toc-list">
+@@TOC_TABLES@@
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="abstract" class="abstract">
 <h2>摘要</h2>
-<p>本报告分析 Kaggle YouTube Trending 数据集中 @@COUNTRIES@@ 个国家的榜单记录，关注两个问题：上榜视频之间的观看量差异与哪些因素相关；在视频发布、尚未上榜时，能否预判它是否进入所在国家观看量前 10%。原始 @@RAW@@ 条每日榜单记录经同日去重、按国家与视频合并及规则过滤，形成 @@MASTER@@ 条分析记录，对应 @@UNIQUE@@ 个不同视频。</p>
-<p>观看量高度集中，基尼系数 @@GINI@@，前 1% 的视频占全部观看量的 @@TOP1@@，均值是中位数的 @@MOM@@ 倍。国家与品类合计解释了 log10 观看量方差的 @@STRUCT_R2@@，发布时段与星期在此基础上仅增加 @@TIME_R2@@。标题长度没有稳定关系；标签数量与观看量中位数正相关，但分位数回归显示这种关系集中在分布下部。仅用发布前信息预测能否进入国家内前 10%，在 2018 年 5 月之后的测试集上 ROC-AUC 为 @@AUC@@；预测力主要来自频道此前的上榜表现，对没有上榜历史的频道，AUC 降至 @@COLD_AUC@@。</p>
-<p>数据只包含已经上榜的视频，观看量为在榜期间观测到的最高值。因此正文回答的是「上榜者之间」的差异，具体边界与不能外推的部分见第十节。</p>
+<p>这份分析从 Kaggle 的 YouTube Trending 数据集开始，只取其中 10 个国家。刚拿到文件时，我按每日榜单记录直接算了一次分布，发现英国视频在榜天数中位数是 11 天、美国 6 天，而多数国家只有 1 天；同一个长在榜视频会被反复计入，国家占比因此失真。于是先把 @@RAW@@ 条每日记录按同日去重、按国家与视频合并，再剔除已删除、观看量不大于 0 和发布时间晚于首次上榜的记录，得到 @@MASTER@@ 条分析记录，对应 @@UNIQUE@@ 个不同视频。</p>
+<p>合并之后，观看量的集中程度比预想更高：基尼系数 @@GINI@@，前 1% 的视频拿走 @@TOP1@@ 的观看量，均值是中位数的 @@MOM@@ 倍。国家与品类合计解释了 log10 观看量方差的 @@STRUCT_R2@@，再放发布时段与星期只多出 @@TIME_R2@@。标题长度没有稳定关系；标签数量与观看量中位数正相关，但这种关系在 0.90 分位几乎消失。预测「是否进入国家前 10%」时，发布前特征给出 2018 年 5 月之后测试集 ROC-AUC @@AUC@@；拆开看，分数几乎全靠频道此前的上榜表现，没有历史的频道 AUC 只有 @@COLD_AUC@@，而这部分样本恰好更容易进入头部。</p>
+<p>数据里只有已经上榜的视频。全文讨论的是「上榜者之间」的差异，不能用来回答「怎样才算上榜」，也不能把相关性当成因果；具体边界集中写在第十节。</p>
 </section>
 
 <section id="scope">
 <h2>一、分析范围与问题</h2>
-<p>分析围绕两个问题展开。第一，上榜视频的观看量差异与国家、品类、发布时间及标题标签之间呈现怎样的关系；第二，若只掌握视频发布时已经确定的信息，能否预判它是否进入所在国家观看量前 10%。</p>
-<p>第二个问题按实际决策时点设定：预测模型只使用发布时已经确定的字段（国家、品类、标题与标签文本、发布时刻、频道此前上榜表现），互动率、在榜天数、上榜延迟等只有上榜之后才产生的数据不进入模型。之所以把上榜后的字段全部踢掉，是因为发布那一刻根本拿不到互动率和在榜天数；混进模型 AUC 会好看，但没法用。</p>
+<p>最初想回答的是一件很具体的事：一条视频刚发布、还没上榜时，能看到的信息够不够判断它会不会火。要回答它，得先弄清「火」在这份数据里究竟是什么样——上榜视频之间的观看量差距有多大，哪些结构性因素和它一起变动。于是这份分析分成前后两半：前半描述分布与关联，后半做发布时点的预测。</p>
+<p>后半的问题按决策时点来限定。模型只用发布那一刻已经确定的字段：国家、品类、标题与标签文本、发布时刻，以及该频道此前在同一国家的上榜记录。互动率、在榜天数、上榜延迟这些字段看起来很有用，但它们是上榜之后才产生的；我把它们留作描述和口径核对，没有放进模型。这么做会让 AUC 比混用全部字段时低一些，可这样的分数才对应真实可用的场景。</p>
 </section>
 
 <section id="data">
 <h2>二、数据来源与清洗</h2>
-<p>原始数据为 @@COUNTRIES@@ 个国家的 CSV 文件与对应的类目映射 JSON，共 @@RAW@@ 条每日榜单记录，每条记录对应某国某天榜单上的一条视频。数据来自 Kaggle 的 YouTube Trending 数据集，出处与字段说明见附录 A。</p>
-<p>同一个视频可能连续多天上榜，同一天也可能出现重复抓取；观看量随在榜天数累积，在榜时间长的视频在原始数据中出现更多次。因此分析单元定为国家与视频的组合：先剔除同日重复（保留观看量最高的一条），再按国家与视频合并为一行，其余字段统一取在榜期间观看量最高那条记录的取值，最后剔除已删除视频、观看量不大于 0 以及发布时间晚于首次上榜的记录。</p>
+<p>数据来自 Kaggle 的 YouTube Trending Videos Dataset，取其中 @@COUNTRIES@@ 个国家，每个国家一份每日榜单 CSV 和一份类目映射 JSON，合计 @@RAW@@ 条每日榜单记录。字段含义与来源见附录 A。</p>
+<p>第一次读入时我没有急着合并，先查了主键、时区和异常值。同一国家、同一视频、同一天出现多次的记录有 14,518 条，保留观看量最高的那条；另有 99 条标记为已删除，4 条按当地时间换算后发布时间晚于首次上榜。这几类都剔掉。</p>
+<p>真正让我改主意的，是后来按每日记录算国家占比：英国占 10.71%、美国占 11.32%，而英国视频在榜天数中位数是 11 天、美国 6 天、多数国家 1 天。长在榜视频被重复计权了。所以分析单元改成国家与视频的组合：同一视频在同一国家的多天记录并为一行，观看量取在榜期间最高值，其余字段也统一取观看量最高那天的取值，免得同一行里混进不同日期的数字。合并后是 @@MASTER@@ 行、对应 @@UNIQUE@@ 个不同视频，两种口径的差距见第九节。</p>
+@@T01@@
 @@CLEAN_TABLE@@
-<p>读入后先查主键和时区，发现同日重复 14,518 条（保留观看量最高的一条）；另有 99 条已删除视频、4 条发布时间晚于首次上榜，规则过滤后剩 @@MASTER@@ 条，对应 @@UNIQUE@@ 个不同视频。最初我按每日记录直接分析，后来发现长在榜视频被重复计权，才改成按国家与视频合并，两种口径的差异见第九节。校验规则写在 pipeline/01_ingest_and_contract.py，任一项不通过会直接中止，不会带着问题往下算。</p>
+<p class="note">表 1 中的记录数为各步骤完成后的留存数；清洗与校验写在 pipeline/01_ingest_and_contract.py，列类型、空值率、主键唯一性、取值边界和时区都设了断言，任一项不通过就中止，不带病往下算。</p>
 </section>
 
 <section id="definitions">
 <h2>三、指标定义与统计口径</h2>
-<p>原始发布时间为 UTC，按各国所用时区换算为当地时间（美国、加拿大用东部时间，俄罗斯用莫斯科时间，各国时区见附录 A）。观看量取视频在榜期间观测到的最高值；互动率定义为（点赞 + 点踩 + 评论）/ 观看量，分子与分母取自同一条记录。</p>
-<p>「进入国家内前 10%」按全样本中各国最高观看量的 90 分位设定固定门槛。门槛固定时，各时期超过门槛的记录比例会随观看量分布变化，第七节将对此展开。</p>
-<p>频道此前上榜表现仅累计该频道在同一国家、发布日期更早的视频；同一天发布的多条视频共享同一份历史，避免同日排序造成的人为差异。首次上榜时没有历史的频道，该变量取全样本的 log10 观看量均值，并另设标记。</p>
+<p>有几个定义会直接影响后面的数字，先交代清楚。</p>
+<p>发布时间原始是 UTC，按各国所用时区换成当地时间（美国、加拿大用东部时间，俄罗斯用莫斯科时间，完整对照见附录 A）。美国、加拿大实际横跨多个时区，用单一代表时区换出来的发布小时不可避免有误差，所以小时级结论我只当作参考。</p>
+<p>观看量取在榜期间观测到的最高值，不是视频的最终观看量——数据本身没有终值。互动率定义为（点赞 + 点踩 + 评论）/ 观看量，分子分母取自同一条记录；这个定义带来的分母陷阱在第八节专门核对。</p>
+<p>「进入国家内前 10%」是按全样本各国观看量的 90 分位设的固定门槛，而不是每周或每月重算。这样做是为了让三个时期的目标含义一致，代价是测试期的正例比例会随观看量整体上移而变高，第七节做概率校准时再回头处理。</p>
+<p>频道此前上榜表现只累计同一国家、发布日期更早的视频；同一天发布的多条视频共享同一份历史，免得按行排序凭空造出先后。首次上榜、没有历史的频道用全样本 log10 观看量均值填充，同时加一个「无历史」标记，让模型自己区分。</p>
+@@T02@@
 @@FEAT_TABLE@@
-<p>结果相关字段只用于描述与构造目标，不进入预测模型。发布前字段逐一登记，并按字段名检查，避免上榜后才产生的变量混入。</p>
+<p>表里把字段分成三组，重点在第三组：观看量、国家内分位和前 10% 标记只用来描述与构造目标，绝不进模型；发布前字段在 feature_registry.csv 里逐列登记，代码里还按字段名做了一次防泄漏断言，防止上榜后才产生的变量混进来。</p>
 </section>
 
 <section id="distribution">
 <h2>四、观看量分布与品类差异</h2>
-<p>观看量集中得很厉害：基尼系数 @@GINI@@，前 1% 的视频拿走 @@TOP1@@ 的观看量，均值是中位数的 @@MOM@@ 倍。按均值与按中位数给 16 个品类排序，有 @@FLIP@@ 个品类名次相差至少 3 位。所以后面比较品类时我同时看均值和中位数，避免被少数头部视频带偏。</p>
+<p>合并之后的第一件事是看分布。结果比预想更集中：基尼系数 @@GINI@@，前 1% 的视频拿走 @@TOP1@@ 的观看量，均值是中位数的 @@MOM@@ 倍。按均值给 16 个品类排序和按中位数排，有 @@FLIP@@ 个品类名次相差至少 3 位。所以后面凡是比较品类，我都同时看均值和中位数，只报均值很容易被一两支爆款带偏。</p>
 @@F01@@
-<p>用嵌套回归分解 log10 观看量的方差：国家单独解释 @@COUNTRY_R2@@，加入品类后累计 @@STRUCT_R2@@；再加入发布时段与星期，只增加 @@TIME_R2@@。同一频道的多条视频共享受众与制作水平，残差不独立，回归标准误按频道聚类计算。</p>
+<p>接着想弄清这种差异里，多少来自国家与品类结构，多少来自发布时间。用嵌套回归一步一步加变量：国家单独解释 @@COUNTRY_R2@@，加入品类后累计 @@STRUCT_R2@@，再加发布时段与星期只多 @@TIME_R2@@。同一频道的多条视频共享受众与制作水平，残差不可能独立，所以标准误按国家与频道聚类计算，不按普通最小二乘的列报口径读显著性。</p>
 @@F02@@
-<p>分品类看，音乐的均值是中位数的 @@MUSIC_MOM@@ 倍、基尼系数 @@MUSIC_GINI@@，整体水平受少数头部视频拉高；节目的中位数 @@SHOWS_MED@@、基尼系数 @@SHOWS_GINI@@，分布相对集中。各国与各品类的完整数值见附录 C。</p>
-<p>各国观看量绝对水平差异较大（英国中位数 59.1 万，日本 4.9 万），但各国榜单的入选机制与在榜时长不同，英国在榜天数中位数为 11 天、美国 6 天、多数国家 1 天，观看量随在榜时间累积。因此国家之间的绝对观看量不宜直接排序，横向比较应优先使用国家内分位或相对指标。</p>
+<p>分品类看，音乐的均值是中位数的 @@MUSIC_MOM@@ 倍、基尼系数 @@MUSIC_GINI@@，典型是被少数头部拉高；节目的中位数 @@SHOWS_MED@@、基尼 @@SHOWS_GINI@@，分布要均匀得多。各国绝对水平也差得远（英国中位数 59.1 万，日本 4.9 万），但英国在榜中位数 11 天、美国 6 天、多数国家 1 天，观看量随在榜时间累积，所以我没有给国家排观看量高低，横向比较一律用国家内分位或相对指标。各国与各品类的完整数值在附录 C。</p>
 </section>
 
 <section id="metadata">
 <h2>五、发布时间、标题与标签</h2>
-<p>按当地时间统计，不控制其他变量时，观看量最高与最低的发布小时相差 @@HOUR_RAW@@ log10（约 @@HOUR_RAW_RATIO@@ 倍）；控制国家、品类并按频道聚类后，差距降至 @@HOUR_ADJ@@ log10（约 @@HOUR_ADJ_RATIO@@ 倍）。再按国家、品类、频道有无历史、标题长度与标签分档，把样本分成 @@STRATA@@ 层，在层内比较晚间 18–22 点与其他时段：晚间发布的视频观看量平均低 @@CEM_NAIVE@@，匹配后差距缩小到 @@CEM@@。这个差距在 20.7 万样本下统计显著（多重比较校正后 q&lt;0.001），但匹配后只剩 6.9%，我不认为足以指导排期。</p>
+<p>先看发布小时。按当地时间、不控制任何变量，观看量最高与最低的发布小时相差 @@HOUR_RAW@@ 个 log10 单位（约 @@HOUR_RAW_RATIO@@ 倍），看着像「挑时辰发有用」。但发布小时和国家、品类纠缠在一起，控制国家、品类并按频道聚类后，差距降到 @@HOUR_ADJ@@（约 @@HOUR_ADJ_RATIO@@ 倍）。</p>
+<p>为了再看细一点，我按国家、品类、频道有无历史、标题长度与标签分档，把样本分成 @@STRATA@@ 层，只在层内比较晚间 18–22 点与其他时段。未匹配时晚间发布的视频观看量平均低 @@CEM_NAIVE@@，层内匹配后缩到 @@CEM@@。20.7 万样本下这个差异统计上仍然显著（多重比较校正后 q&lt;0.001），但 6.9% 不足以指导排期，我不会据它建议创作者改发布时间。</p>
 @@F03@@
-<p>标题长度与观看量的全样本 Spearman 相关系数为 @@TITLE_RHO@@；控制其他变量后，标题每多 10 个字符，log10 观看量平均变化 @@TITLE_SLOPE@@（95% 置信区间 @@TITLE_LO@@ 至 @@TITLE_HI@@，校正后 q=@@TITLE_Q@@），置信区间包含 0。分品类看，@@TITLE_POS@@ 个品类的系数为正、@@TITLE_NEG@@ 个为负，方向并不一致。</p>
-<p>按标签数量分箱，观看量中位数从 0 个标签时的 @@TAG0_MED@@升至 20 个以上时的 @@TAG20_MED@@。控制国家、品类与频道历史后，log10 观看量对 log1p(标签数) 的回归系数为 @@TAGS_SLOPE@@（95% 置信区间 @@TAGS_LO@@ 至 @@TAGS_HI@@，校正后 q&lt;0.001），即 log1p(标签数) 每增加 1，观看量平均高约 25%。16 个品类中有 15 个的系数为正。</p>
+<p>标题长度本来我也以为会有明显关系，结果全样本 Spearman 相关系数只有 @@TITLE_RHO@@；控制其他变量后，标题每多 10 个字符，log10 观看量平均变化 @@TITLE_SLOPE@@（95% 置信区间 @@TITLE_LO@@ 至 @@TITLE_HI@@，包含 0），分品类看 @@TITLE_POS@@ 个为正、@@TITLE_NEG@@ 个为负，方向都定不下来。这条便没有写进结论。</p>
+<p>标签数量倒是稳：从 0 个标签时的中位数 @@TAG0_MED@@，升到 20 个以上时的 @@TAG20_MED@@。控制国家、品类与频道历史后，log1p(标签数) 每增加 1，log10 观看量平均高 @@TAGS_SLOPE@@（95% 置信区间 @@TAGS_LO@@ 至 @@TAGS_HI@@，校正后 q&lt;0.001），16 个品类中有 15 个为正。</p>
 @@F04@@
-<p>为区分分布中部与头部，分位数回归在 40,000 行固定种子随机子样本上估计（全样本计算量过大）。在 0.50 分位，log1p(标签数) 的系数为 @@Q50_TAG@@（p&lt;0.001），到 0.90 分位降至 @@Q90_TAG@@（p=@@Q90_TAG_P@@）；标题长度在 0.50 分位不显著（p=@@Q50_TITLE_P@@），在 0.90 分位为 @@Q90_TITLE@@（p&lt;0.001）；频道此前表现的两个系数分别为 @@Q50_CH@@ 与 @@Q90_CH@@。标签数量与观看量的关系在分布下部更明显，能否进入头部则更多与频道此前的表现相关。分位数回归受计算量限制用了子样本，换种子与扩大样本后的稳定性检查见第九节。</p>
+<p>不过均值掩盖了位置差异。我用分位数回归分别看 0.50 和 0.90 分位：0.50 分位标签系数 @@Q50_TAG@@（p&lt;0.001），到 0.90 分位降至 @@Q90_TAG@@（p=@@Q90_TAG_P@@）；标题长度在 0.50 分位不显著（p=@@Q50_TITLE_P@@），0.90 分位为 @@Q90_TITLE@@（p&lt;0.001）；频道此前表现两个系数分别是 @@Q50_CH@@ 与 @@Q90_CH@@。也就是说，标签关系主要出现在分布中部；到了 0.90 分位，标签系数几乎归零，频道此前表现仍有 0.78，是头部差异里少数还站得住的变量。全量分位数回归在 20.7 万行上迭代太慢，这里用了 40,000 行、固定种子 42 的子样本；换种子与扩大样本的稳定性检查放在第九节。</p>
 @@F05@@
 </section>
 
 <section id="model">
 <h2>六、头部视频预测</h2>
-<p>预测目标为「视频是否进入所在国家观看量前 10%」，输入仅使用发布前特征。按首次上榜日期切分：训练集 @@TRAIN@@ 行（2018-03 之前）、验证集 @@VAL@@ 行、测试集 @@TEST@@ 行（2018-05 起）。测试集中有 @@BASE_RATE@@ 的记录达到固定前 10% 门槛，高于全样本的 10%，原因见第七节。主模型为梯度提升树，同时与逻辑回归及单组特征基线对照。</p>
+<p>预测目标定得很窄：只判断一条视频是否进入所在国家观看量前 10%，而且只用发布时已经有的信息。按首次上榜日期切三段：训练 @@TRAIN@@ 行（2018-03-01 之前）、验证 @@VAL@@ 行（3 月至 4 月）、测试 @@TEST@@ 行（2018-05-01 起）。没有按随机行切，是因为同一视频可能多天上榜、同一频道反复出现，随机切会把同一批信息分到两边，分数虚高。</p>
+<p>主模型选了 scikit-learn 的 HistGradientBoostingClassifier，主要图它快、能直接吃数值与哑变量，不用花时间做缺失值填补；超参按常用区间定了一组，在验证集上确认，没有做大规模网格搜索。具体是最多 260 轮、学习率 0.06、每棵最多 31 个叶、叶内最少 60 个样本、L2 正则 1.0，留 12% 做早停（连续 15 轮无改善），实际跑满 260 轮。对照模型是标准化后的 L2 逻辑回归（C=0.5）。</p>
+<p>文本方面我没有上 TF-IDF、词嵌入或目标编码，只构造了 14 个可解释的统计量：标题长度、词数、大写比例、是否含数字、问号、感叹号、括号、表情，标签数量、log1p(标签数)、字符长度，描述长度、log1p 与是否含链接。一来 20.7 万行下高基数文本编码跨时期容易失效，二来这样的字段才对创作者说得清楚。</p>
+@@T03@@
 @@BASE_TABLE@@
 @@F06@@
-<p>主模型是 scikit-learn 的 HistGradientBoostingClassifier：最多 260 轮、学习率 0.06、每棵最多 31 个叶、叶内最少 60 个样本、L2 正则 1.0，训练时留 12% 做早停，连续 15 轮无改善即停止（实际跑满 260 轮）。逻辑回归先做标准化再取 L2 正则（C=0.5）。文本部分没有用 TF-IDF、词嵌入或目标编码，只构造了 14 个可解释的发布前字段：标题长度、词数、大写比例及是否含数字、问号、感叹号、括号、表情，标签数量、log1p(标签数) 与字符长度，描述长度、log1p 与是否含链接。20.7 万行下高基数文本编码容易在时间段外推时失效，也不便于向创作者解释。</p>
-<p>全量模型在测试集上的 ROC-AUC 为 @@AUC@@、PR-AUC 为 @@PRAUC@@、Brier 分数 @@BRIER@@；按预测概率排序取前 10% 的记录，其进入国家前 10% 的比例是随机抽取的 @@LIFT@@ 倍。逻辑回归 AUC 为 @@LR_AUC@@。以 log10 观看量为目标的回归在同一测试集上的决定系数为 @@R2@@，平均绝对误差 @@MAE@@；若一律预测训练集均值，平均绝对误差为 @@MAE_BASE@@。</p>
-<p>逐组移除特征并重新训练后，移除频道此前表现使 AUC 下降 @@DROP_CH@@，移除国家与品类下降 @@DROP_STRUCT@@，移除文本元数据下降 @@DROP_TXT@@，移除发布时间下降 @@DROP_TIME@@。另做一组不重训的检验：在测试集抽 25,000 行，保持模型不变、只打乱某一组特征的取值，每组重复 5 次（种子 42），各组重要性排序与消融一致，完整数值见附录 C。</p>
-<p>分国家测试集 AUC 介于 @@SEG_LO@@ 与 @@SEG_HI@@；美国最低（@@US_AUC@@，测试集 @@US_N@@ 条，达到门槛的比例 @@US_BASE@@），这一格样本少、头部比例偏高，置信区间见第九节。</p>
+<p>测试集上 ROC-AUC 为 @@AUC@@、PR-AUC 为 @@PRAUC@@、Brier 分数 @@BRIER@@；按预测概率从高到低取前 10% 的记录，命中国家前 10% 的比例是随机抽取的 @@LIFT@@ 倍。逻辑回归 AUC 为 @@LR_AUC@@。以 log10 观看量为目标的回归在同一测试集上决定系数 @@R2@@、平均绝对误差 @@MAE@@；若一律预测训练集均值，平均绝对误差为 @@MAE_BASE@@。</p>
+<p>为了弄清分数到底从哪来，先逐组移除特征重新训练：去掉频道此前表现，AUC 下降 @@DROP_CH@@；去掉国家与品类降 @@DROP_STRUCT@@；去掉文本元数据降 @@DROP_TXT@@；去掉发布时间降 @@DROP_TIME@@。再换一种不必重训的核对：在测试集抽 25,000 行，只打乱某一组特征的取值，每组重复 5 次（种子 42），各组的重要性排序与前者一致。完整数值见附录 C。</p>
+<p>分国家看，测试集 AUC 介于 @@SEG_LO@@ 与 @@SEG_HI@@；美国最低（@@US_AUC@@，测试集 @@US_N@@ 条，达到门槛的比例 @@US_BASE@@）。看到这个数我第一反应是美国特别难预测，但查了样本量之后收住了，置信区间放在第九节。</p>
 @@F07@@
 </section>
 
 <section id="diagnostics">
 <h2>七、时间稳定性、概率校准与冷启动</h2>
-<p>按首次上榜日期划分的三个时期，观看量分布与头部比例均呈上移：进入国家前 10% 的比例从训练集的 @@DRIFT_TRAIN@@ 升至验证集的 @@DRIFT_VAL@@、测试集的 @@DRIFT_TEST@@，观看量中位数从 @@DRIFT_MED_TRAIN@@升至 @@DRIFT_MED_TEST@@。由于前 10% 门槛按全样本固定，测试期超过门槛的记录随之增多。</p>
+<p>模型跑通之后，我把三个时期的头部比例列出来，发现它在往上走：训练集 @@DRIFT_TRAIN@@、验证集 @@DRIFT_VAL@@、测试集 @@DRIFT_TEST@@，观看量中位数也从 @@DRIFT_MED_TRAIN@@，升到 @@DRIFT_MED_TEST@@。门槛按全样本的 90 分位设死，分布一上移，超过门槛的记录自然变多。</p>
+@@T04@@
 @@DRIFT_TABLE@@
-<p>这一漂移也反映在概率校准上。校准前，模型在测试集的平均预测概率为 @@PRED_RAW@@，低于实际头部比例 @@BASE_RATE@@，期望校准误差 @@ECE_RAW@@；各中低概率分箱普遍低估实际发生率。仅用验证集拟合 Platt 缩放后，平均预测概率升至 @@PRED_PLATT@@，期望校准误差降至 @@ECE_PLATT@@，Brier 分数由 @@BRIER@@ 改善至 @@BRIER_PLATT@@，对数损失由 @@LOGLOSS_RAW@@ 降至 @@LOGLOSS_PLATT@@，ROC-AUC 保持 @@AUC@@ 不变。最初我只看了 AUC 和排序，直到把测试集按预测概率分成 10 箱，才发现中低概率箱普遍低估实际发生率。保序回归也试过，期望校准误差 0.0067、对数损失 0.2355，略逊于 Platt 的 0.0066 与 0.2338；它还会把概率压成阶梯，在新时期更容易失真，因此选了只有一个参数的 Platt 缩放。若只用于排序，原模型可以直接使用；若要输出概率，需要先做校准，并在新数据上更新。</p>
+<p>最初我只盯 AUC，觉得 @@AUC@@ 挺稳。直到把测试集按预测概率分成 10 箱，才发现中低概率箱普遍低估实际发生率：平均预测概率 @@PRED_RAW@@，实际头部比例 @@BASE_RATE@@，期望校准误差 @@ECE_RAW@@。</p>
+<p>校准参数只在验证集上拟合，测试集留给评估。Platt 缩放对模型输出的对数几率（logit）做一维逻辑回归，平均预测概率升至 @@PRED_PLATT@@，期望校准误差降到 @@ECE_PLATT@@，Brier 分数由 @@BRIER@@ 改善至 @@BRIER_PLATT@@，对数损失由 @@LOGLOSS_RAW@@ 降至 @@LOGLOSS_PLATT@@，ROC-AUC 保持 @@AUC@@ 不变（它不改排序）。保序回归也试过：期望校准误差 0.0067、对数损失 0.2355，略逊于 Platt 的 0.0066 与 0.2338，而且输出是阶梯状，换个时期更容易失真，所以最后只留一个参数的 Platt。若只用于排序，原模型可以直接用；若要输出概率，必须校准，并随时期更新。</p>
 @@F08@@
-<p>频道此前表现是预测力的主要来源，因此需要单独检查没有上榜历史的频道（即冷启动情形）。测试集中无频道历史的记录有 @@COLD_N@@ 条（占 @@COLD_SHARE@@），其进入前 10% 的比例为 @@COLD_BASE@@，高于有历史的频道，但模型 AUC 仅 @@COLD_AUC@@；此前有 1–2 条上榜记录时 AUC 即升至 0.871，10 条及以上为 @@HOT_AUC@@。模型对新频道的区分能力明显不足，而新频道进入头部的比例反而更高。</p>
+<p>再拆开看预测力的来源。频道此前表现贡献最大，那就得单独检查没有这段历史的频道。测试集中这类记录有 @@COLD_N@@ 条（占 @@COLD_SHARE@@），超过门槛的比例为 @@COLD_BASE@@，比有历史的频道高，模型 AUC 却只有 @@COLD_AUC@@；此前有 1–2 条上榜记录时 AUC 就跳到 0.871，10 条及以上为 @@HOT_AUC@@。一边是模型最没把握，一边是这类样本更容易进头部——这是整套方法最明显的短板。</p>
+@@T05@@
 @@COLD_TABLE@@
 @@F09@@
 </section>
 
 <section id="checks">
 <h2>八、指标口径核对</h2>
-<p>互动率以观看量为分母，直接计算它与观看量的相关系数会得到负值（Spearman ρ=@@ENG_RHO@@）。按观看量十分位观察，互动率中位数在中低分段随观看量下降，到最高分段回升，呈 U 形。这源于两者共用分母以及上榜门槛的筛选，不能解读为「高互动带来高观看」。</p>
-<p>在榜天数中位数为 @@DUR_MED@@ 天，@@DUR_1D@@ 的视频仅上榜 1 天；英国的中位数是 11 天、美国 6 天、多数国家 1 天。在榜时间长的视频在原始数据中出现更多次，且观看量随在榜天数累积，这正是必须以国家与视频的组合为分析单元、并单独核对在榜时长的原因。</p>
+<p>有两处数字第一眼看容易误读，单独记在这里。</p>
+<p>第一处是互动率。它以观看量为分母，直接和观看量算 Spearman 相关得到 @@ENG_RHO@@，像是「互动越高越不火」。按观看量十分位拆开看，互动率中位数在中低分段随观看量下降，到最高分段又回升，是个 U 形。这是共用分母加上只含已上榜视频的筛选造成的，不能当成行为结论。</p>
+<p>第二处是在榜天数。中位数 @@DUR_MED@@ 天，@@DUR_1D@@ 的视频仅上榜 1 天；英国中位数 11 天、美国 6 天、多数国家 1 天。在榜久的视频在原始 CSV 里出现更多次，观看量也随天数累积——这正是第二节必须把分析单元改成国家与视频组合的原因，也是我单独核对在榜时长的理由。</p>
 @@F10@@
 </section>
 
 <section id="pitfalls">
 <h2>九、分析过程中的几个坑</h2>
-<p>下面记录几处实际走偏又纠正的地方，便于判断结论是怎么来的。</p>
-<p><strong>按行分析会把长在榜视频重复计权。</strong>最初直接拿 375,942 条每日榜单记录算，英国视频在榜天数中位数 11 天、美国 6 天、多数国家 1 天，于是英国在按行口径里占 10.71%、美国占 11.32%。改为按国家与视频合并后，两者分别降到 1.58% 和 3.07%，全样本观看量中位数从 176,674 降到 91,703，基尼系数从 0.8511 降到 0.8187。同一个「观看量分布」，换分析单元后数字差这么多，后面所有统计才统一以合并后的主表为基准。</p>
-<p><strong>固定门槛让测试集的正例比例往上漂。</strong>「国家内前 10%」按全样本 90 分位设成固定阈值，训练、验证、测试三期超过门槛的比例依次是 8.8%、10.2%、12.5%。模型没做校准时测试集平均预测概率只有 0.1038，低于实际 0.1248，期望校准误差 0.0210。这也是为什么后来补了 Platt 校准，并把三期漂移单独列出来。</p>
-<p><strong>互动率和观看量负相关，不是「互动越高越不火」。</strong>Spearman 相关系数为 -0.098，按观看量十分位看，互动率中位数在中低分段下降、最高分段回升，呈 U 形。原因在于互动率以观看量为分母，加上数据只含已上榜视频；第一次看到负号时很容易往反方向解读，核对分位曲线后才排除。</p>
-<p><strong>全量分位数回归算不动，改用子样本后做了敏感性检查。</strong>statsmodels 的 quantreg 在 20.7 万行上迭代过慢，最终在 40,000 行固定种子 42 的子样本上估计。换种子 7、2024 以及扩到 80,000 行复跑，0.50 分位标签系数在 0.0183–0.0222 之间，0.90 分位在 0.0007–0.0089 之间，结论对抽样不敏感。</p>
-<p><strong>分国家指标要看样本量。</strong>美国测试集只有 708 条、达到门槛的比例 24.3%，AUC 0.741 是各国最低；1,000 次重抽样得到的 95% 区间是 0.698–0.788，跨度接近 0.09。把 0.741 当作「美国特别难预测」的证据并不稳妥，更合适的说法是这一格样本少、估计精度不足。</p>
+<p>回头看，有几处是走偏之后才纠正的。记下来，方便判断后面的数字是怎么来的。</p>
+<p><strong>按行算，先把英国算多了。</strong>一开始直接拿 375,942 条每日记录做分布，没多想。后来按国家拆开才注意到英国视频在榜中位数 11 天、美国 6 天、多数国家 1 天，同一个视频被反复计权：英国在按行口径里占 10.71%，美国占 11.32%。改成按国家与视频合并后，这两个数掉到 1.58% 和 3.07%，全样本观看量中位数从 176,674 降到 91,703，基尼系数从 0.8511 降到 0.8187。同一个「观看量分布」，换个分析单元差这么多，后面就全部以合并后的主表为准了。</p>
+<p><strong>固定门槛把测试集的正例比例抬上去了。</strong>「国家内前 10%」按全样本 90 分位设死，训练、验证、测试三期超过门槛的比例是 8.8%、10.2%、12.5%。模型没校准时测试集平均预测概率 0.1038，实际是 0.1248，期望校准误差 0.0210。这才回头补了 Platt 校准，并把三期漂移单列成第七节。</p>
+<p><strong>互动率那个负号差点读反。</strong>Spearman 相关系数 -0.098，第一次看到时差点写成「互动越高越不火」。画了观看量十分位的互动率中位数才明白是 U 形：分子分母共用观看量，加上数据只含已上榜视频。</p>
+<p><strong>分位数回归跑不动，换了子样本。</strong>statsmodels 的 quantreg 在 20.7 万行上迭代太慢，最后在 40,000 行、种子 42 的子样本上估计。为免碰巧抽到一组特殊样本，又用种子 7、2024 各抽 4 万行，以及种子 42 抽 8 万行复跑：0.50 分位标签系数落在 0.0183–0.0222，0.90 分位落在 0.0007–0.0089，方向和量级都没变。</p>
+<p><strong>美国那一格不能只看 0.741。</strong>测试集只有 708 条、达到门槛的比例 24.3%，AUC 0.741 是各国最低。1,000 次重抽样给的 95% 区间是 0.698–0.788，跨度接近 0.09。说「美国特别难预测」证据不够，准确的说法是这一格样本太少、估计精度不足。</p>
 </section>
 
 <section id="conclusion">
 <h2>十、结论与局限</h2>
 <ol>
-<li>在上榜视频之中，观看量差异主要与国家、品类结构以及频道此前的上榜表现相关；发布时段与星期在控制结构后的增量很小，标题长度没有稳定关系。</li>
-<li>标签数量与观看量中位数正相关，分位数回归显示这种关系集中在 0.50 分位，到 0.90 分位基本消失；能否进入头部则更多与频道此前的表现相关。</li>
-<li>仅用发布前信息可以较好地区分国家内头部视频（AUC @@AUC@@），但预测力高度依赖频道历史；没有频道历史记录的样本 AUC 仅 @@COLD_AUC@@，其进入国家前 10% 的比例反而更高，是实际应用的主要短板。</li>
-<li>从训练期到测试期，观看量分布和头部比例都有上移，直接输出概率会系统性偏低，需要校准并定期更新；只用于排序时受影响较小。</li>
+<li>在上榜视频之间，观看量差异主要由国家、品类结构以及频道此前的上榜表现解释；发布时段与星期在控制结构后的增量很小，标题长度没有稳定关系。换分析单元、换检验方法后，这一点没有变。</li>
+<li>标签数量与观看量中位数的关系比较稳，但集中在 0.50 分位，到 0.90 分位基本消失；冲头部更依赖频道已有表现。所以「多写标签」至多和分布中部相关，不是冲爆款的杠杆。</li>
+<li>只用发布前信息，ROC-AUC @@AUC@@ 已能较好区分国家内头部；但拆开看，区分力几乎全来自频道历史，没有历史的样本 AUC 只有 @@COLD_AUC@@，而这部分超过门槛的比例反而更高。若要落地，新频道这一块得单独想办法，不能拿整体 AUC 去承诺。</li>
+<li>从训练期到测试期，观看量分布和头部比例都上移，直接输出概率会系统性偏低，需要校准并定期更新；只拿来做排序，受影响小得多。</li>
 </ol>
-<p>本数据集只包含上榜视频，没有未上榜视频作对照，因此无法估计「上榜概率」，文中所有结论都只描述已上榜视频。观看量是在榜期间观测到的最高值而非视频终值，早下榜的视频会被低估；发布小时按各国单一代表时区换算，美国、加拿大跨多时区，小时级结果存在测量误差。数据为观察性记录，没有随机干预，分层匹配、消融与置换只用于检验稳健性，不能作为因果证据。</p>
-<p>数据区间为 2017 年 11 月至 2018 年 6 月，平台推荐机制与内容生态此后已有变化。可迁移的是处理流程与验证方法，而非具体数值。若后续能获得全量上传记录与视频终值观看量，可以进一步分析哪些视频更可能上榜、改用终值观看量，并以滚动训练配合概率校准应对时间漂移。</p>
+<p>局限集中放在这里。数据只有上榜视频，没有未上榜视频作对照，因此无法估计「上榜概率」，全文所有结论都只描述已上榜视频之间的差异。观看量是在榜期间观测到的最高值而非视频终值，早下榜的视频会被低估；发布小时按各国单一代表时区换算，美国、加拿大跨多时区，小时级结果存在测量误差。数据为观察性记录，没有随机干预，分层匹配、消融与置换只用于检验稳健性，不能作为因果证据。</p>
+<p>数据区间是 2017 年 11 月至 2018 年 6 月，平台推荐机制与内容生态此后变了不少，能迁移的是处理流程和验证方法，不是具体数值。如果以后能拿到全量上传记录与视频终值观看量，我最想补两件事：估一估上榜选择过程，以及用滚动训练配合概率校准顶住时间漂移。</p>
 </section>
 
 <section id="appendix-a">
 <h2>附录 A  数据集与字段说明</h2>
 <h3>A.1 来源与文件构成</h3>
-<p>本报告使用 Kaggle 公开数据集 <a href="https://www.kaggle.com/datasets/datasnaek/youtube-new" target="_blank" rel="noopener">YouTube Trending Videos Dataset</a>。数据集按国家提供每日 Trending 榜单 CSV 与类目映射 JSON，本报告纳入其中 10 个国家，文件命名形如 USvideos.csv 与 US_category_id.json，数据区间为 @@DATE_MIN@@ 至 @@DATE_MAX@@，原始记录 @@RAW@@ 条。分析基于该数据集的固定副本。</p>
+<p>数据取自 Kaggle 公开数据集 <a href="https://www.kaggle.com/datasets/datasnaek/youtube-new" target="_blank" rel="noopener">YouTube Trending Videos Dataset</a>，纳入其中 10 个国家，每国一份每日榜单 CSV 和一份类目映射 JSON，文件名形如 USvideos.csv 与 US_category_id.json。区间为 @@DATE_MIN@@ 至 @@DATE_MAX@@，原始记录 @@RAW@@ 条；分析基于这份固定副本，不随平台后续变动更新。</p>
+@@T06@@
 @@SRC_TABLE@@
-<p>数据集记录各国榜单在抓取时点的状态：不包含全量上传视频，也不提供视频的最终观看量。类目名称由各国 JSON 中的 category_id 映射得到，部分国家 JSON 缺少个别类目名称，缺失处记为「未分类」。</p>
+<p>数据集记录各国榜单在抓取时点的状态，既没有全量上传视频，也没有视频的最终观看量。类目名称由各国 JSON 中的 category_id 映射得到，部分国家 JSON 缺少个别类目名称，缺失处记为「未分类」。</p>
 <h3>A.2 原始字段</h3>
+@@T07@@
 @@DICT_TABLE@@
 <div class="blk">
 <h3>A.3 类目中英文对照</h3>
 <p>正文与图表统一使用中文类目名，与数据集原始类目的对应关系如下。</p>
+@@T08@@
 @@CAT_MAP_TABLE@@
 </div>
 <h3>A.4 数据边界</h3>
-<p>数据只覆盖已上榜视频，缺少未上榜视频作为对照，因此只能描述「上榜者之间」的关系，不能估计上榜概率。观看量为抓取时点的累计值，早下榜的视频会被低估。榜单按国家分别抓取，各国覆盖时段、在榜时长与抓取频率不一致，跨国绝对量不宜直接比较。</p>
+<p>数据边界已在第十节集中说明。这里补一个读表时容易忽略的细节：各国 CSV 的抓取频率与覆盖时段并不一致，附录 C 的国家表里，在榜天数中位数比观看量均值更能反映各国榜单节奏，跨国比较时我优先看前者。</p>
 </section>
 
 <section id="appendix-b">
 <h2>附录 B  处理方法与关键代码</h2>
-<p>全部计算由仓库中 7 个脚本按顺序执行，后一阶段只读取前一阶段写入磁盘的中间结果，并在开头校验输入。下表给出各阶段的输入与产出，随后摘录数据处理与建模的关键代码，片段与仓库源码一致。</p>
+<p>计算拆成 7 个脚本，每一步都把中间结果写到磁盘，下一步只读上一步的产物并在开头校验。这样改某一处口径时不必从头重跑，也方便单独核对某一段；下表是各阶段的实际产出，随后摘录数据处理与建模的关键代码，片段直接取自仓库源码。</p>
 <div class="subblock"><h3>B.1 处理阶段</h3>
+@@T09@@
 @@FLOW_TABLE@@
 </div>
 <div class="subblock"><h3>B.2 同日去重与按视频合并</h3>
-<p>同一天同一视频可能被重复抓取，同一视频也会连续多天上榜。先按国家、视频与上榜日期三者去重，保留观看量最高的行；再按国家与视频合并为一行：上榜起止日期取首末两天，观看量取最高值，其余字段统一取观看量最高那条记录，避免同一行内不同字段来自不同日期。</p>
+<p>同一天同一视频可能被重复抓取，同一视频也会连续多天上榜。先按国家、视频与上榜日期三者去重，保留观看量最高的行；再按国家与视频合并为一行：上榜起止日期取首末两天，观看量取最高值，其余字段统一取观看量最高那条记录，避免同一行里不同字段来自不同日期。</p>
 <div class="codeblock"><pre class="code">@@CODE_CLEAN@@</pre>
 <p class="code-src">@@SRC_CLEAN@@</p></div>
 </div>
 <div class="subblock"><h3>B.3 频道此前表现与字段隔离</h3>
-<p>频道历史只累计同一国家、发布日期更早的视频。同一天发布的多条视频共享此前日期的累计值，避免按行排序产生人为的先后差异；首次出现的频道用全样本均值填充并设标记。发布前字段在 feature_registry.csv 中逐列登记，并按字段名检查，排除观看量、互动率、在榜天数等上榜后才产生的字段。</p>
+<p>频道历史只累计同一国家、发布日期更早的视频。同一天发布的多条视频共享此前日期的累计值，避免按行排序产生人为的先后差异；首次出现的频道用全样本均值填充并设标记。发布前字段在 feature_registry.csv 中逐列登记，代码里再按字段名检查一次，把观看量、互动率、在榜天数等上榜后才产生的字段挡在模型外。</p>
 <div class="codeblock"><pre class="code">@@CODE_HISTORY@@</pre>
 <p class="code-src">@@SRC_HISTORY@@</p></div>
 <div class="codeblock"><pre class="code">@@CODE_LEAK@@</pre>
 <p class="code-src">@@SRC_LEAK@@</p></div>
 </div>
 <div class="subblock"><h3>B.4 统计检验</h3>
-<p>观看量取 log10 后进入回归。同一频道的多条视频共享受众与制作水平，残差不独立，标准误按国家与频道聚类。发布小时与星期做联合检验；标题长度、标签数量斜率与分位数回归系数均做 Benjamini–Hochberg 多重比较校正。晚间效应另按国家、品类、频道有无历史、标题长度与标签分档做层内匹配，仅在同时含晚间与非晚间记录的层内比较，按逆方差近似权重汇总。</p>
+<p>观看量取 log10 后进入回归。同一频道的多条视频共享受众与制作水平，残差不独立，标准误按国家与频道聚类，而不是按普通最小二乘计算。发布小时与星期做联合检验；标题长度、标签数量斜率与分位数回归系数均做 Benjamini–Hochberg 多重比较校正。晚间效应另按国家、品类、频道有无历史、标题长度与标签分档做层内匹配，只在同时含晚间与非晚间记录的层内比较，按逆方差近似权重汇总。</p>
 <div class="codeblock"><pre class="code">@@CODE_STATS@@</pre>
 <p class="code-src">@@SRC_STATS@@</p></div>
 </div>
 <div class="subblock"><h3>B.5 时间切分与模型训练</h3>
-<p>按首次上榜日期切分：训练集取 2018-03-01 之前，验证集为 2018-03-01 至 2018-04-30，测试集自 2018-05-01 起。类别变量按全量取值固定列顺序，保证三个时期矩阵一致；发布前特征展开哑变量后共 54 列。主模型为 scikit-learn 的 HistGradientBoostingClassifier，同时拟合标准化后的 L2 逻辑回归与四组单特征基线；特征贡献用两种方式交叉核对：一是移除整组特征后重新训练，二是在测试集抽 25,000 行、保持模型不变、打乱该组特征取值并重复 5 次。文本元数据只取 14 个统计量与布尔标记，未使用 TF-IDF、词嵌入或目标编码。</p>
+<p>按首次上榜日期切分：训练集取 2018-03-01 之前，验证集为 2018-03-01 至 2018-04-30，测试集自 2018-05-01 起。类别变量按全量取值固定列顺序，保证三个时期矩阵一致；发布前特征展开哑变量后共 54 列。主模型为 HistGradientBoostingClassifier，同时拟合标准化后的 L2 逻辑回归与四组单特征基线；特征贡献用两种方式交叉核对：移除整组特征后重新训练，以及在测试集抽 25,000 行、保持模型不变、打乱该组特征取值并重复 5 次。文本元数据只取 14 个统计量与布尔标记，没有使用 TF-IDF、词嵌入或目标编码。</p>
 <div class="codeblock"><pre class="code">@@CODE_SPLIT@@</pre>
 <p class="code-src">@@SRC_SPLIT@@</p></div>
 </div>
 <div class="subblock"><h3>B.6 概率校准</h3>
-<p>校准参数只在验证集上拟合，测试集仅用于评估。Platt 缩放对模型输出的 logit 做一维逻辑回归，另拟合保序回归作为对照；两者基本保持预测排序，因此 ROC-AUC 接近不变（保序回归因产生并列概率略降至 0.8948）。保序回归的期望校准误差 0.0067、对数损失 0.2355，均略逊于 Platt 的 0.0066 与 0.2338，且阶梯状输出在新时期更容易失真，故最终采用 Platt。</p>
+<p>校准参数只在验证集上拟合，测试集仅用于评估。Platt 缩放对模型输出的对数几率（logit）做一维逻辑回归，另拟合保序回归作为对照；两者基本保持预测排序，因此 ROC-AUC 接近不变（保序回归因产生并列概率略降至 0.8948）。保序回归的期望校准误差 0.0067、对数损失 0.2355，均略逊于 Platt 的 0.0066 与 0.2338，而且阶梯状输出在新时期更容易失真，故最终采用 Platt。</p>
 <div class="codeblock"><pre class="code">@@CODE_CAL@@</pre>
 <p class="code-src">@@SRC_CAL@@</p></div>
 </div>
 <div class="subblock"><h3>B.7 关键参数</h3>
+@@T10@@
 @@PARAM_TABLE@@
 </div>
 </section>
 
 <section id="appendix-c">
 <h2>附录 C  补充结果表</h2>
+<p>正文只摘了关键数字，完整分组结果列在这里。读表时留意样本量：各国记录在 3,000 至 34,000 条之间，各品类从 600 到 60,000 条不等，小格子的均值更容易被少数头部拉高。</p>
 <h3>各国观看量与在榜时长</h3>
+@@T11@@
 @@COUNTRY_TABLE@@
 <h3>各品类观看量分布</h3>
+@@T12@@
 @@CAT_TABLE@@
 <h3>特征组消融与联合置换</h3>
+@@T13@@
 @@ABL_TABLE@@
 <h3>分位数回归系数</h3>
+@@T14@@
 @@QR_TABLE@@
 <h3>概率校准结果</h3>
+@@T15@@
 @@CAL_TABLE@@
 </section>
 
 <section id="appendix-d">
 <h2>附录 D  复现说明与代码仓库</h2>
-<p>分析代码、过程记录与复现说明公开在 <a href="https://github.com/ipengfei1994/youtube-trending-analysis" target="_blank" rel="noopener">github.com/ipengfei1994/youtube-trending-analysis</a>。原始数据、统计表、图件与报告均保留在本地，不纳入仓库；按 D.2 下载原始数据后可完整重建。</p>
+<p>分析代码、过程记录与复现说明公开在 <a href="https://github.com/ipengfei1994/youtube-trending-analysis" target="_blank" rel="noopener">github.com/ipengfei1994/youtube-trending-analysis</a>。原始数据、统计表、图件和本报告都留在本地，不纳入仓库；按下面的步骤下载数据后可完整重建。</p>
 <h3>D.1 仓库内容</h3>
+@@T16@@
 @@REPO_TABLE@@
 <h3>D.2 运行方式</h3>
-<p>环境为 Python 3.13，依赖项见 requirements.txt。将 Kaggle 数据集中的 10 国 CSV 与类目 JSON 放入仓库根目录 raw/ 后执行：</p>
-<pre class="code">uv venv .venv
+<p>环境为 Python 3.13，依赖见 requirements.txt。先克隆仓库；再从 Kaggle 页面下载数据集，把 10 个国家的 videos.csv 与 _category_id.json 放进仓库根目录新建的 raw/；然后安装依赖、运行主脚本：</p>
+<pre class="code">git clone https://github.com/ipengfei1994/youtube-trending-analysis.git
+cd youtube-trending-analysis
+
+uv venv .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 
 .venv/Scripts/python.exe run_all.py              # 从原始数据完整重建
 .venv/Scripts/python.exe run_all.py --step 04    # 仅重跑单个阶段</pre>
 <p class="code-src">命令在项目根目录执行；完整重建约需 5 分钟。</p>
 <h3>D.3 重建一致性</h3>
-<p>报告与图件由 pipeline/06_build_portfolio.py 依据 outputs/results.json 与 outputs/tables/ 生成。随机种子固定为 42，切分日期、时区与特征清单在 config.py 中声明。从原始数据完整重跑后，主表 @@MASTER@@ 行、基尼系数 @@GINI@@、测试集 ROC-AUC @@AUC@@ 与本文一致；analysis.ipynb 保留同一流程的逐格执行记录，explore.py 为按国家、品类与日期筛选的交互探索页面。</p>
+<p>报告与图件由 pipeline/06_build_portfolio.py 依据 outputs/results.json 与 outputs/tables/ 生成。随机种子固定为 42，切分日期、时区与特征清单在 config.py 中声明。我从原始数据完整重跑过一遍：主表 @@MASTER@@ 行、基尼系数 @@GINI@@、测试集 ROC-AUC @@AUC@@ 与本文逐项一致。本地 analysis.ipynb 保留同一流程的逐格执行记录（仓库中的版本仅含代码），explore.py 是按国家、品类与日期筛选的交互探索页面。</p>
 </section>
 
 <footer class="doc-foot">

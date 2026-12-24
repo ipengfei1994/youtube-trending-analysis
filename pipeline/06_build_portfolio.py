@@ -80,13 +80,31 @@ FIGS = [
     ("f06", "f07_model_ablation.png", "单组特征基线与消融实验"),
     ("f07", "f08_country_auc.png", "分国家测试集 AUC"),
     ("f08", "f08b_calibration.png", "概率校准前后对比"),
-    ("f09", "f10_diagnostics.png", "冷启动分层与各月头部比例"),
+    ("f09", "f10_diagnostics.png", "按频道历史分层的表现与各月头部比例"),
     ("f10", "f09_trap_duration.png", "互动率与在榜天数"),
 ]
+# 表题按正文出现顺序编号，与模板中的 @@Tnn@@ 一一对应
+TABLES = [
+    "数据清洗各步骤记录数", "字段分组与模型使用范围", "单组特征基线与对照模型",
+    "三个时期的观看量与头部比例", "按频道此前上榜条数分层的表现",
+    "10 个国家的源文件与所用时区", "原始字段字典", "中文类目与原始类目对照",
+    "各阶段输入与产出", "关键参数一览", "各国观看量与在榜时长",
+    "各品类观看量分布", "特征组消融与联合置换", "分位数回归系数",
+    "概率校准结果", "仓库内容与用途",
+]
+FRONT_PAGES = 3  # 封面 1 页 + 目录 2 页
 
 
 def fig_caption(i: int, title: str) -> str:
     return f"图 {i}  {title}"
+
+
+def tab_caption(i: int, title: str) -> str:
+    return f"表 {i}  {title}"
+
+
+def tab_tag(i: int, title: str) -> str:
+    return f'<div class="table-cap" id="tab-{i:02d}">{html.escape(tab_caption(i, title))}</div>'
 
 
 def toc_entries(items: list[tuple[str, str, str]], pages: dict[str, int]) -> str:
@@ -104,6 +122,16 @@ def toc_figures(pages: dict[str, int]) -> str:
         number = pages.get(f"fig-{anchor}", 0)
         label = html.escape(fig_caption(i, title))
         rows.append(f'    <li><a href="#fig-{anchor}"><span class="t">{label}</span>'
+                    f'<span class="d"></span><span class="p">{number}</span></a></li>')
+    return "\n".join(rows)
+
+
+def toc_tables(pages: dict[str, int]) -> str:
+    rows = []
+    for i, title in enumerate(TABLES, 1):
+        number = pages.get(f"tab-{i:02d}", 0)
+        label = html.escape(tab_caption(i, title))
+        rows.append(f'    <li><a href="#tab-{i:02d}"><span class="t">{label}</span>'
                     f'<span class="d"></span><span class="p">{number}</span></a></li>')
     return "\n".join(rows)
 
@@ -149,7 +177,8 @@ def img_tag(name: str, caption: str, anchor: str = "") -> str:
 def table(headers: list[str], rows: list[list[str]], num_cols: list[int] | None = None,
           cls: str = "") -> str:
     num_cols = num_cols or []
-    th = "".join(f"<th>{html.escape(str(x))}</th>" for x in headers)
+    th = "".join(f'<th{" class=\"num\"" if j in num_cols else ""}>{html.escape(str(x))}</th>'
+                 for j, x in enumerate(headers))
     body = []
     for r in rows:
         tds = "".join(
@@ -216,13 +245,13 @@ def build_html(pages: dict[str, int] | None = None) -> str:
          ["结果相关", "观看量（最高值）、国家内观看分位、国家内前 10% 标记", "否"]])
 
     drift_table = table(
-        ["时期", "记录数", "进入国家前 10% 的比例", "观看量中位数", "观看量均值"],
+        ["时期", "记录数", "超过门槛的比例", "观看量中位数", "观看量均值"],
         [[x["时期"], f"{x['样本量']:,}", f"{x['头部比例']:.1%}",
           f"{x['观看量中位数']:,.0f}", f"{x['观看量均值']:,.0f}"] for x in drift],
         [1, 2, 3, 4])
 
     cold_table = table(
-        ["频道此前上榜条数", "记录数", "进入前 10% 的比例", "ROC-AUC", "PR-AUC", "Brier"],
+        ["频道此前上榜条数", "记录数", "超过门槛的比例", "ROC-AUC", "PR-AUC", "Brier"],
         [[x["频道历史"], f"{x['样本量']:,}", f"{x['头部比例']:.1%}",
           f"{x['ROC-AUC']:.4f}", f"{x['PR-AUC']:.4f}", f"{x['Brier']:.4f}"] for x in cold],
         [1, 2, 3, 4, 5])
@@ -311,8 +340,8 @@ def build_html(pages: dict[str, int] | None = None) -> str:
 
     param_table = table(
         ["项目", "取值"],
-        [["分析单元", "国家与视频组合（country, video_id）"],
-         ["目标定义", "观看量不低于所在国家的 90 分位（top10_in_country）"],
+        [["分析单元", "国家与视频的组合（字段 country、video_id）"],
+         ["目标定义", "观看量不低于所在国家的 90 分位（字段 top10_in_country）"],
          ["时间切分", "训练 < 2018-03-01；验证 2018-03-01 至 2018-04-30；测试 ≥ 2018-05-01"],
          ["样本量", f"训练 {MOD['split']['train']:,} / 验证 {MOD['split']['val']:,} / 测试 {MOD['split']['test']:,}"],
          ["主模型", "HistGradientBoostingClassifier：max_iter 260、learning_rate 0.06、"
@@ -321,8 +350,8 @@ def build_html(pages: dict[str, int] | None = None) -> str:
          ["输入特征", "发布前 54 列（含 14 个文本统计字段）；无 TF-IDF / 词嵌入 / 目标编码"],
          ["随机种子", "42；置换重要性在 25,000 行测试子样本上每组打乱 5 次"],
          ["分位数回归", "40,000 行固定种子子样本，q = 0.50 与 0.90；另以种子 7、2024 及 80,000 行做敏感性检查"],
-         ["统计推断", "Benjamini–Hochberg 多重比较校正；标准误按 country + channel_title 聚类稳健"],
-         ["概率校准", "验证集拟合 Platt 缩放，测试集评估；另报告保序回归对照（ECE 0.0067 vs 0.0066）"]],
+         ["统计推断", "Benjamini–Hochberg 多重比较校正；标准误按国家与频道名称聚类稳健"],
+         ["概率校准", "验证集拟合 Platt 缩放，测试集评估；保序回归对照的期望校准误差 0.0067，Platt 为 0.0066"]],
         cls="kv")
 
     repo_table = table(
@@ -330,13 +359,10 @@ def build_html(pages: dict[str, int] | None = None) -> str:
         [["config.py", "路径、国家时区、切分日期、随机种子与统计口径参数"],
          ["run_all.py", "一键执行全部阶段，可用 --step 重跑单个阶段"],
          ["pipeline/", "01–06 阶段脚本、稳定性诊断脚本与报告模板"],
-         ["analysis.ipynb", "从原始数据开始逐格执行的全流程记录"],
+         ["analysis.ipynb", "从原始数据开始逐格执行的全流程代码（已清空运行输出）"],
          ["explore.py", "按国家、品类、日期筛选的交互探索页面（Streamlit + Plotly）"],
-         ["outputs/tables/", "25 张统计表（报告中引用的基础数与补充结果）"],
-         ["outputs/figures/", "10 张报告图件与图件清单"],
-         ["outputs/results.json", "报告正文数字的唯一来源"],
-         ["report/", "运行 06 阶段后在本地生成的报告，未纳入仓库"],
-         ["data/", "数据校验报告、字段字典与特征登记表；parquet 中间表由 01–02 阶段重建"]],
+         ["requirements.txt", "依赖清单，Python 3.13"],
+         ["data/、outputs/、report/", "空目录占位；本地运行后依次生成中间表、25 张统计表、10 张图件、results.json 与报告，不纳入仓库"]],
         cls="kv")
 
     code_specs = {
@@ -438,7 +464,10 @@ def build_html(pages: dict[str, int] | None = None) -> str:
         "@@TOC_BODY@@": toc_entries(BODY_SECTIONS, pages),
         "@@TOC_APPENDIX@@": toc_entries(APPENDIX_SECTIONS, pages),
         "@@TOC_FIGS@@": toc_figures(pages),
+        "@@TOC_TABLES@@": toc_tables(pages),
     })
+    for i, title in enumerate(TABLES, 1):
+        subs[f"@@T{i:02d}@@"] = tab_tag(i, title)
     for i, (anchor, fname, title) in enumerate(FIGS, 1):
         subs[f"@@F{i:02d}@@"] = img_tag(fname, fig_caption(i, title), anchor=f"fig-{anchor}")
     for key, parts in code_specs.items():
@@ -488,11 +517,12 @@ def locate_pages(pdf_path: Path) -> dict[str, int]:
     pages_text = [re.sub(r"\s+", "", page.extract_text() or "") for page in reader.pages]
     targets = [(a, h) for a, _, h in BODY_SECTIONS + APPENDIX_SECTIONS]
     targets += [(f"fig-{a}", fig_caption(i, t)) for i, (a, _, t) in enumerate(FIGS, 1)]
+    targets += [(f"tab-{i:02d}", tab_caption(i, t)) for i, t in enumerate(TABLES, 1)]
     found: dict[str, int] = {}
     for anchor, heading in targets:
         needle = re.sub(r"\s+", "", heading)
         for idx, text in enumerate(pages_text):
-            if idx < 2:  # 跳过封面与目录页
+            if idx < FRONT_PAGES:  # 跳过封面与目录页
                 continue
             if needle in text:
                 found[anchor] = idx + 1
@@ -516,8 +546,8 @@ def _register_cjk_font() -> str:
     raise RuntimeError("未找到可用的中文字体（msyh.ttc / simhei.ttf）")
 
 
-def stamp_footer(src_pdf: Path, dst_pdf: Path) -> None:
-    """在每页底部叠加作者、报告名与页码。"""
+def stamp_footer(src_pdf: Path, dst_pdf: Path, pages: dict[str, int]) -> None:
+    """按书籍版式叠加页眉（左页书名、右页章名）与页脚（作者、外侧页码）。"""
     import io
 
     from pypdf import PdfReader, PdfWriter
@@ -526,27 +556,39 @@ def stamp_footer(src_pdf: Path, dst_pdf: Path) -> None:
     font = _register_cjk_font()
     writer = PdfWriter(clone_from=str(src_pdf))
     total = len(writer.pages)
+    book_title = "YouTube 热门榜单数据分析报告"
+    starts = sorted((p, label) for a, label, _ in BODY_SECTIONS + APPENDIX_SECTIONS
+                    if (p := pages.get(a)))
     for i, page in enumerate(writer.pages):
-        if i == 0:  # 封面不排页脚
+        if i == 0:  # 封面不排页眉页脚
             continue
+        num = i + 1
+        chapter = next((label for p, label in reversed(starts) if p <= num), "目 录")
         w, h = float(page.mediabox.width), float(page.mediabox.height)
+        left, right = 51, w - 51
         buf = io.BytesIO()
         c = canvas.Canvas(buf, pagesize=(w, h))
-        c.setStrokeColorRGB(0.89, 0.91, 0.94)
-        c.setLineWidth(0.5)
-        c.line(45, 32, w - 45, 32)
-        c.setFillColorRGB(0.45, 0.49, 0.55)
-        c.setFont(font, 7.2)
+        c.setStrokeColorRGB(0.85, 0.88, 0.91)
+        c.setLineWidth(0.45)
+        c.line(left, h - 58, right, h - 58)
+        c.line(left, 32, right, 32)
+        c.setFillColorRGB(0.42, 0.46, 0.52)
+        c.setFont(font, 7.4)
+        if num % 2 == 0:  # 左页：书名在左，页码在左
+            c.drawString(left, h - 51, book_title)
+            c.drawString(left, 21, f"— {num} —")
+        else:  # 右页：章名在右，页码在右
+            c.drawRightString(right, h - 51, chapter)
+            c.drawRightString(right, 21, f"— {num} —")
         if SIGNATURE:
-            c.drawString(45, 21, SIGNATURE)
-        c.drawCentredString(w / 2, 21, "YouTube 热门榜单数据分析报告")
-        c.drawRightString(w - 45, 21, f"{i + 1} / {total}")
+            c.setFont(font, 7.0)
+            c.drawCentredString(w / 2, 21, SIGNATURE)
         c.save()
         buf.seek(0)
         overlay = PdfReader(buf).pages[0]
         page.merge_page(overlay)
     writer.add_metadata({
-        "/Title": "YouTube 热门榜单数据分析报告",
+        "/Title": book_title,
         "/Author": AUTHOR_NAME,
         "/Subject": "10 国榜单数据的清洗口径、观看量分布与头部视频预测",
         "/Creator": "pipeline/06_build_portfolio.py",
@@ -578,7 +620,7 @@ def main() -> None:
         raise RuntimeError("目录页码未收敛，请检查分页规则")
     print(f"[06] HTML: {html_path.name} ({len(html_text)/1024:.0f} KB)")
     try:
-        stamp_footer(raw_pdf, pdf_path)
+        stamp_footer(raw_pdf, pdf_path, pages)
     finally:
         raw_pdf.unlink(missing_ok=True)
     print(f"[06] PDF: {pdf_path.name} ({pdf_path.stat().st_size / 1024 / 1024:.2f} MB)")
