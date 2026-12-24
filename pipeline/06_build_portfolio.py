@@ -61,7 +61,8 @@ BODY_SECTIONS = [
     ("model", "六、头部视频预测", "六、头部视频预测"),
     ("diagnostics", "七、时间稳定性、概率校准与冷启动", "七、时间稳定性、概率校准与冷启动"),
     ("checks", "八、指标口径核对", "八、指标口径核对"),
-    ("conclusion", "九、结论与局限", "九、结论与局限"),
+    ("pitfalls", "九、分析过程中的几个坑", "九、分析过程中的几个坑"),
+    ("conclusion", "十、结论与局限", "十、结论与局限"),
 ]
 APPENDIX_SECTIONS = [
     ("appendix-a", "附录 A  数据集与字段说明", "附录 A  数据集与字段说明"),
@@ -316,10 +317,12 @@ def build_html(pages: dict[str, int] | None = None) -> str:
          ["样本量", f"训练 {MOD['split']['train']:,} / 验证 {MOD['split']['val']:,} / 测试 {MOD['split']['test']:,}"],
          ["主模型", "HistGradientBoostingClassifier：max_iter 260、learning_rate 0.06、"
                     "max_leaf_nodes 31、min_samples_leaf 60、L2 1.0、早停（12% 验证，15 轮无改善）"],
-         ["随机种子", "42"],
-         ["分位数回归", "40,000 行固定种子子样本，q = 0.50 与 0.90"],
+         ["对照模型", "StandardScaler + LogisticRegression(max_iter 600, L2 C=0.5)"],
+         ["输入特征", "发布前 54 列（含 14 个文本统计字段）；无 TF-IDF / 词嵌入 / 目标编码"],
+         ["随机种子", "42；置换重要性在 25,000 行测试子样本上每组打乱 5 次"],
+         ["分位数回归", "40,000 行固定种子子样本，q = 0.50 与 0.90；另以种子 7、2024 及 80,000 行做敏感性检查"],
          ["统计推断", "Benjamini–Hochberg 多重比较校正；标准误按 country + channel_title 聚类稳健"],
-         ["概率校准", "验证集拟合 Platt 缩放，测试集评估；另报告保序回归对照"]],
+         ["概率校准", "验证集拟合 Platt 缩放，测试集评估；另报告保序回归对照（ECE 0.0067 vs 0.0066）"]],
         cls="kv")
 
     repo_table = table(
